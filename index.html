@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slowpour – Pour-over coffee gear</title>
+  <meta name="description" content="Kettles, drippers and grinders for better coffee at home.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="#">Slowpour</a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#why">Why Slowpour</a>
+      <a href="#join">Newsletter</a>
+    </nav>
+    <a class="cart" href="#" aria-label="Cart, 0 items">Cart (0)</a>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Make the best cup of your day.</h1>
+        <p>Kettles, drippers and grinders chosen for one thing: a clean, sweet pour-over at home.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#shop">Shop brewing gear</a>
+          <a class="btn btn-ghost" href="#why">See how we choose</a>
+        </div>
+        <p class="hero-note">Free shipping over $60. 30-day returns.</p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-kettle"></div>
+        <div class="art-dripper"></div>
+        <div class="art-cup"></div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="section" id="shop">
+      <div class="section-head">
+        <h2>Best sellers</h2>
+        <a href="#">View all products</a>
+      </div>
+
+      <div class="product-grid">
+        <article class="product">
+          <div class="product-img tone-1"><span class="shape shape-kettle"></span><span class="badge">New</span></div>
+          <h3>Gooseneck Kettle</h3>
+          <p class="meta">Temperature control, 0.9 L</p>
+          <div class="buy"><strong>$79</strong><button class="btn btn-small" type="button">Add to cart</button></div>
+        </article>
+
+        <article class="product">
+          <div class="product-img tone-2"><span class="shape shape-dripper"></span></div>
+          <h3>Ceramic Dripper</h3>
+          <p class="meta">Fits 1–2 cups, matte glaze</p>
+          <div class="buy"><strong>$34</strong><button class="btn btn-small" type="button">Add to cart</button></div>
+        </article>
+
+        <article class="product">
+          <div class="product-img tone-3"><span class="shape shape-grinder"></span><span class="badge">Low stock</span></div>
+          <h3>Hand Grinder</h3>
+          <p class="meta">Steel burrs, 25 g capacity</p>
+          <div class="buy"><strong>$96</strong><button class="btn btn-small" type="button">Add to cart</button></div>
+        </article>
+
+        <article class="product">
+          <div class="product-img tone-4"><span class="shape shape-scale"></span></div>
+          <h3>Brew Scale</h3>
+          <p class="meta">0.1 g precision, built-in timer</p>
+          <div class="buy"><strong>$42</strong><button class="btn btn-small" type="button">Add to cart</button></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Why -->
+    <section class="section why" id="why">
+      <h2>We test everything before we sell it.</h2>
+      <ul class="why-list">
+        <li>
+          <h3>Brewed 50 times</h3>
+          <p>Every product is used for weeks in our own kitchen before it goes on the shelf.</p>
+        </li>
+        <li>
+          <h3>Fixable, not disposable</h3>
+          <p>Spare burrs, gaskets and lids are sold separately, so one broken part isn't the end.</p>
+        </li>
+        <li>
+          <h3>Fast, plain shipping</h3>
+          <p>Orders leave within one business day in recycled, plastic-free packaging.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section reviews">
+      <blockquote>
+        <p>I stopped buying coffee out after the first week. The kettle alone changed my mornings.</p>
+        <footer>Priya S., verified buyer</footer>
+      </blockquote>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="join" id="join">
+      <div>
+        <h2>Get 10% off your first order.</h2>
+        <p>One email a month with brew guides and new arrivals.</p>
+      </div>
+      <form class="join-form" onsubmit="event.preventDefault(); this.querySelector('.form-msg').textContent = 'Subscribed. Check your inbox for your code.';">
+        <label for="email">Email address</label>
+        <div class="join-row">
+          <input id="email" type="email" placeholder="you@example.com" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </div>
+        <p class="form-msg" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Slowpour. All rights reserved.</p>
+    <nav aria-label="Footer">
+      <a href="#">Shipping</a>
+      <a href="#">Returns</a>
+      <a href="#">Contact</a>
+    </nav>
+  </footer>
+
+</body>
+</html>

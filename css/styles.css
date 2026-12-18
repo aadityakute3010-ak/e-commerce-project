@@ -1,0 +1,186 @@
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #eef1f2;
+  --surface: #ffffff;
+  --ink: #12222b;
+  --muted: #566b76;
+  --line: #d3dbdf;
+  --signal: #f2c230;      /* the one loud colour: buttons + hero kettle */
+  --deep: #1d3b4a;
+
+  --font-display: "Bricolage Grotesque", Georgia, sans-serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius: 6px;
+  --max: 1160px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; margin: 0; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); font-weight: 800; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; }
+h3 { font-size: 1.15rem; font-weight: 500; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1.5rem; padding: 1.1rem 5vw;
+  max-width: var(--max); margin: 0 auto;
+}
+.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; text-decoration: none; letter-spacing: -0.03em; }
+.site-header nav { display: flex; gap: 1.75rem; margin-left: auto; }
+.site-header nav a, .cart { text-decoration: none; font-weight: 500; font-size: 0.98rem; }
+.site-header nav a:hover, .cart:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cart { padding: 0.45rem 0.9rem; border: 1.5px solid var(--ink); border-radius: var(--radius); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block; font: inherit; font-weight: 600; cursor: pointer;
+  padding: 0.85rem 1.5rem; border-radius: var(--radius);
+  border: 2px solid var(--ink); text-decoration: none; line-height: 1.2;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--signal); color: var(--ink); }
+.btn-primary:hover { background: #ffd24d; }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--surface); }
+.btn-small { padding: 0.5rem 0.9rem; font-size: 0.92rem; background: var(--surface); }
+.btn-small:hover { background: var(--ink); color: var(--surface); }
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 3rem;
+  max-width: var(--max); margin: 0 auto; padding: 4rem 5vw 5rem;
+}
+.hero-copy > p:not(.hero-note) { max-width: 34rem; margin-top: 1.5rem; font-size: 1.2rem; color: var(--muted); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2rem; }
+.hero-note { margin-top: 1.25rem; font-size: 0.95rem; color: var(--muted); }
+
+/* Hero illustration built from CSS shapes */
+.hero-art {
+  position: relative; aspect-ratio: 1 / 1; max-width: 460px; width: 100%; justify-self: end;
+  background: var(--deep); border-radius: var(--radius); overflow: hidden;
+}
+.art-kettle {
+  position: absolute; left: 14%; bottom: 14%; width: 44%; height: 46%;
+  background: var(--signal); border-radius: 18% 18% 24% 24%;
+}
+.art-kettle::before { /* spout */
+  content: ""; position: absolute; right: -34%; top: 6%; width: 46%; height: 12%;
+  background: var(--signal); border-radius: 0 20px 20px 0; transform: rotate(-32deg); transform-origin: left center;
+}
+.art-kettle::after { /* handle */
+  content: ""; position: absolute; left: -22%; top: 14%; width: 30%; height: 56%;
+  border: 10px solid var(--signal); border-right: 0; border-radius: 40px 0 0 40px;
+}
+.art-dripper {
+  position: absolute; right: 14%; top: 24%; width: 26%; height: 20%;
+  background: var(--bg); clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%);
+}
+.art-cup {
+  position: absolute; right: 12%; bottom: 14%; width: 30%; height: 22%;
+  background: var(--surface); border-radius: 4px 4px 40% 40%;
+}
+
+/* ---------- Sections ---------- */
+.section { max-width: var(--max); margin: 0 auto; padding: 4rem 5vw; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+.section-head a { font-weight: 500; text-underline-offset: 4px; }
+
+/* ---------- Products ---------- */
+.product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.product-img {
+  position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius);
+  display: grid; place-items: center; margin-bottom: 1rem; overflow: hidden;
+}
+.tone-1 { background: #d9e4e8; }
+.tone-2 { background: #e6e2d6; }
+.tone-3 { background: #cfd8d2; }
+.tone-4 { background: #dfdde6; }
+.badge {
+  position: absolute; top: 0.75rem; left: 0.75rem; background: var(--ink); color: var(--surface);
+  font-size: 0.82rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 3px;
+}
+.shape { display: block; background: var(--deep); }
+.shape-kettle   { width: 46%; height: 36%; border-radius: 18% 18% 26% 26%; }
+.shape-dripper  { width: 44%; height: 34%; background: #f6f4ee; clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%); box-shadow: inset 0 0 0 2px var(--ink); }
+.shape-grinder  { width: 30%; height: 50%; border-radius: 10px; }
+.shape-scale    { width: 56%; height: 16%; border-radius: 8px; }
+.product .meta { color: var(--muted); font-size: 0.95rem; margin-top: 0.15rem; }
+.buy { display: flex; align-items: center; justify-content: space-between; margin-top: 0.9rem; }
+.buy strong { font-size: 1.15rem; }
+
+/* ---------- Why ---------- */
+.why { border-top: 1px solid var(--line); }
+.why h2 { max-width: 22ch; }
+.why-list {
+  list-style: none; padding: 0; margin: 2.5rem 0 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem;
+}
+.why-list li { border-top: 3px solid var(--ink); padding-top: 1rem; }
+.why-list p { margin-top: 0.5rem; color: var(--muted); max-width: 32ch; }
+
+/* ---------- Reviews ---------- */
+.reviews { padding-top: 1rem; }
+.reviews blockquote { margin: 0; max-width: 46rem; }
+.reviews blockquote p { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; }
+.reviews footer { margin-top: 1rem; color: var(--muted); }
+
+/* ---------- Newsletter ---------- */
+.join {
+  max-width: var(--max); margin: 2rem auto 4rem; width: calc(100% - 10vw);
+  background: var(--deep); color: var(--surface); border-radius: var(--radius);
+  padding: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center;
+}
+.join p { color: #c3d2d9; margin-top: 0.6rem; }
+.join-form label { display: block; font-weight: 500; margin-bottom: 0.4rem; }
+.join-row { display: flex; gap: 0.6rem; }
+.join-row input {
+  flex: 1; min-width: 0; font: inherit; padding: 0.8rem 1rem;
+  border: 2px solid var(--surface); border-radius: var(--radius); background: var(--surface); color: var(--ink);
+}
+.join .btn-primary { border-color: var(--signal); }
+.join :focus-visible { outline-color: var(--signal); }
+.form-msg { min-height: 1.5em; margin-top: 0.7rem; color: var(--signal) !important; font-weight: 500; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  max-width: var(--max); margin: 0 auto; padding: 2rem 5vw 3rem;
+  display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem;
+}
+.site-footer nav { display: flex; gap: 1.5rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero { grid-template-columns: 1fr; padding-top: 2rem; }
+  .hero-art { justify-self: start; max-width: 380px; }
+  .why-list { grid-template-columns: 1fr; gap: 1.75rem; }
+  .join { grid-template-columns: 1fr; padding: 2rem; }
+}
+@media (max-width: 600px) {
+  .site-header nav { display: none; }
+  .cart { margin-left: auto; }
+  .section-head { flex-direction: column; align-items: flex-start; }
+  .join-row { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
